@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drum Mastery Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                blue: '#007EFF',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: transparent;
+        color: #FAFAFA; /* Zinc-50 */
+      }
+      html {
+        background-color: #09090b; /* Fallback color */
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Scroll Reveal Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Staggered Container Logic */
+      .reveal.stagger-container .stagger-item {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      
+      .reveal.stagger-container.active .stagger-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Stagger Delays */
+      .reveal.stagger-container.active .stagger-item:nth-child(1) { transition-delay: 0.1s; }
+      .reveal.stagger-container.active .stagger-item:nth-child(2) { transition-delay: 0.2s; }
+      .reveal.stagger-container.active .stagger-item:nth-child(3) { transition-delay: 0.3s; }
+      .reveal.stagger-container.active .stagger-item:nth-child(4) { transition-delay: 0.4s; }
+      .reveal.stagger-container.active .stagger-item:nth-child(5) { transition-delay: 0.5s; }
+
+      /* Hero Specific Animations */
+      /* Override the default reveal behavior on the container */
+      .reveal.hero-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      
+      /* Left Column: Slide in from Left */
+      .reveal.hero-reveal .hero-left {
+        opacity: 0;
+        transform: translateX(-60px);
+        transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.hero-reveal.active .hero-left {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      
+      /* Right Column: Fade in from Right (Slide in from Right) */
+      .reveal.hero-reveal .hero-right {
+        opacity: 0;
+        transform: translateX(60px);
+        transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition-delay: 0.2s; /* Slight delay after the box starts */
+      }
+      .reveal.hero-reveal.active .hero-right {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* PRINT / PDF EXPORT STYLES */
+      @media print {
+        /* Force background colors to print */
+        body {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          background-color: #09090b !important;
+          color: #FAFAFA !important;
+        }
+
+        /* Reset all reveal animations so content isn't hidden */
+        .reveal, 
+        .reveal.active,
+        .reveal.stagger-container .stagger-item,
+        .reveal.hero-reveal .hero-left,
+        .reveal.hero-reveal .hero-right {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+          animation: none !important;
+        }
+
+        /* Hide elements that don't make sense in a PDF */
+        .no-print, 
+        .sticky, /* Sticky nav gets in the way on paper */
+        button[type="button"], /* Hide most interactive buttons */
+        .viewport-bg, /* Complex background effects often glitch in PDF */
+        .audio-player-controls { /* Hide play buttons if possible */
+           display: none !important;
+        }
+
+        /* Ensure sticky nav doesn't block content if we kept it, but we hid it above */
+        .sticky {
+          position: static !important;
+        }
+
+        /* Better page breaks */
+        section {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        /* Ensure text is readable if backgrounds fail */
+        p, h1, h2, h3, h4, h5, h6, span, div {
+           text-shadow: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "wavesurfer.js": "https://esm.sh/wavesurfer.js@7.7.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
